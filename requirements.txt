@@ -1,0 +1,7 @@
+graphviz
+jupyterlab
+matplotlib
+micrograd
+numpy
+scikit-learn
+torch
