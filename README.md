@@ -1,98 +1,41 @@
-<div align="center">
+# Neural Networks from Scratch: micrograd study notes
 
-# 🧠 Neural Networks from Scratch
-### *Inspired by Andrej Karpathy*
+> **Archived learning project.** This repository is kept as a record and is not developed further. It covers the first lecture only.
 
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Active_Development-orange?style=for-the-badge)
-![Maintained](https://img.shields.io/badge/Maintained%3F-yes-brightgreen?style=for-the-badge)
+Study notebooks written while following Andrej Karpathy's lecture [*The spelled-out intro to neural networks and backpropagation: building micrograd*](https://www.youtube.com/watch?v=VMj-3S1tku0). The code follows the lecture closely.
 
-*A deep dive into the fundamental building blocks of Deep Learning, reconstructing the magic of PyTorch/TensorFlow sensor by sensor.*
+## Contents
 
-[Explore the Code](https://github.com/Decuayer/nn-scratch-andrej) · [Report Bug](https://github.com/Decuayer/nn-scratch-andrej/issues)
+| File | Purpose |
+| --- | --- |
+| `micrograd_from_scratch.ipynb` | Derivatives, a scalar `Value` class with automatic differentiation, a comparison with PyTorch, and a small multilayer perceptron |
+| `micrograd_demo.ipynb` | Karpathy's micrograd demo: a classifier for the two-moons data, using the `micrograd` package |
 
-</div>
+In the first notebook you can follow:
 
----
+1. Numerical derivatives and the chain rule by hand
+2. The `Value` class with `+`, `*`, `**`, `tanh` and `exp`, and its `backward()` method
+3. The same gradients computed with PyTorch
+4. `Neuron`, `Layer` and `MLP` classes, trained with gradient descent on four examples
 
-## 📋 Table of Contents
-- [About the Project](#-about-the-project)
-- [Key Features](#-key-features)
-- [Getting Started](#-getting-started)
-- [Usage](#-usage)
-- [Roadmap](#-roadmap)
-- [Acknowledgements](#-acknowledgements)
-- [Author](#-author)
+There is no installable package or separate engine module; all the code is in the notebooks.
 
----
-
-## 📖 About the Project
-
-This repository documents my journey of understanding Neural Networks down to their atomic level. Inspired by **Andrej Karpathy's** lectures (micrograd, makemore), I have rebuilt the core mechanisms of deep learning frameworks from scratch.
-
-Instead of simply using `torch.Tensor`, I created my own **Sensor/Tensor engine** that mimics the behavior of major libraries. This project is not just a clone; it is a comprehensive analysis and reimplementation of the mathematical foundations that power modern AI.
-
-## ✨ Key Features
-
-* **Custom Sensor Engine:** A handmade data structure acting as the scalar/matrix engine, similar to PyTorch's Autograd.
-* **Backpropagation from Scratch:** Full implementation of the chain rule and gradient descent without external black-box tools.
-* **Micro-Level Transparency:** Every neuron, weight, and bias is exposed for deep analysis.
-* **Scalable Architecture:** Designed to evolve from simple MLPs to complex Transformers (GPT).
-
-## 🚀 Getting Started
-
-Clone the repository to start experimenting:
+## Getting started
 
 ```bash
-git clone [https://github.com/Decuayer/nn-scratch-andrej.git](https://github.com/Decuayer/nn-scratch-andrej.git)
+git clone https://github.com/Decuayer/nn-scratch-andrej.git
 cd nn-scratch-andrej
-````
-
-Install dependencies:
-
-```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
+jupyter lab
 ```
 
-## 💻 Usage
+The graph drawings also need the [Graphviz](https://graphviz.org/download/) program. The code of both notebooks ran from top to bottom on 28 December 2026 with Python 3.12.
 
-Here is a snippet showing how the custom engine handles operations and gradients:
+## Sources and license
 
-```python
-from engine import Sensor  # My custom implementation
+The author's own work is under the [MIT License](LICENSE). Third-party sources:
 
-# Initialize Sensors (similar to Tensors)
-x = Sensor(2.0, label='input')
-w = Sensor(-3.0, label='weight')
-b = Sensor(6.88, label='bias')
-
-# Forward Pass
-out = x * w + b
-out.tanh()
-
-# Backward Pass (Autograd)
-out.backward()
-
-print(f"Output data: {out.data}")
-print(f"Gradient w.r.t weight: {w.grad}")
-```
-
-## 🗺️ Roadmap
-
-The project is evolving. Upcoming milestones include:
-
-  - [x] Scalar Autograd Engine
-  - [ ] Multi-Layer Perceptron (MLP) Implementation
-  - [ ] **Deep Learning Integration:** CNN layers and advanced optimizers.
-  - [ ] **GPT Implementation:** Building a Transformer architecture from the ground up.
-
-## 📚 Acknowledgements
-
-Special thanks to **Andrej Karpathy** for his exceptional educational resources that paved the way for this project.
-
-## 👤 Author
-
-**Decuayer**
-
-  * GitHub: [@Decuayer](https://www.google.com/search?q=https://github.com/Decuayer)
+- **Lecture series:** Andrej Karpathy, [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html), with [lecture code](https://github.com/karpathy/nn-zero-to-hero) under the MIT License.
+- **micrograd:** [karpathy/micrograd](https://github.com/karpathy/micrograd), MIT License, Copyright (c) 2020 Andrej Karpathy. `micrograd_demo.ipynb` is a lightly changed copy of its demo notebook.
